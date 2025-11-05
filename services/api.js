@@ -1,4 +1,4 @@
-const BASE_URL = 'https://mockapi.io/projects/69089fe72d902d0651b11bb2'; // substituir com sua URL do MockAPI
+const BASE_URL = 'https://69089fe72d902d0651b11bb1.mockapi.io/api/despesas/transactions'; // substituir com sua URL do MockAPI
 
 export const getDespesas = async () => {
   const res = await fetch(BASE_URL);
@@ -24,8 +24,19 @@ export const updateDespesa = async (id, data) => {
 };
 
 export const deleteDespesa = async (id) => {
-  const res = await fetch(`${BASE_URL}/${id}`, {
-    method: 'DELETE',
-  });
-  return res.json();
+  console.log("teste")
+  const res = await fetch(`${BASE_URL}/${id}`, { method: 'DELETE' });
+
+  if (!res.ok) {
+    let text = await res.text().catch(() => '');
+    throw new Error(`Erro ao excluir (status ${res.status}) ${text}`);
+  }
+
+  if (res.status === 204) return { success: true };
+
+  try {
+    return await res.json();
+  } catch {
+    return { success: true };
+  }
 };
